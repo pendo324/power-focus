@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Power Focus
+Type=Application
+NoDisplay=true
+Exec=@EXEC_PATH@
+X-KDE-Wayland-Interfaces=org_kde_plasma_window_management

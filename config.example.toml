@@ -1,0 +1,28 @@
+# Tuned profile to use when no rule matches (or no window is focused).
+# Run `tuned-adm list` to see all available profiles on your system.
+# Common profiles: powersave, balanced, throughput-performance, latency-performance
+default_profile = "powersave"
+
+# Rules are evaluated top-to-bottom; the first match wins.
+# Each rule must specify a `profile` and at least one of `app_id` or `title`.
+# If both `app_id` and `title` are given in a rule, both must match (AND logic).
+#
+# Match types for app_id / title:
+#   { contains = "..." }   — substring match (case-sensitive)
+#   { prefix   = "..." }   — prefix match
+#   { suffix   = "..." }   — suffix match
+#   { regex    = "..." }   — full regex match (Rust regex syntax)
+
+[[rules]]
+# gamescope is used as the Wayland app_id when running games via Steam/Proton.
+app_id = { contains = "gamescope" }
+profile = "throughput-performance"
+
+[[rules]]
+title = { regex = "Path of Exile \\d" }
+profile = "latency-performance"
+
+[[rules]]
+# org.kde.* covers Dolphin, Konsole, Kate, etc.
+app_id = { prefix = "org.kde" }
+profile = "balanced"
